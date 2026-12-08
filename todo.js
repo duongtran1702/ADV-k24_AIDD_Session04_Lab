@@ -27,6 +27,14 @@ function parseId(raw) {
   return Number(raw);
 }
 
+function isRealDate(raw) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw || '');
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
+}
+
 function findTask(data, id) {
   const task = data.tasks.find(t => t.id === id);
   if (!task) throw new UserError(`Không có việc #${id}.`);
@@ -34,9 +42,18 @@ function findTask(data, id) {
 }
 
 function addTask(args) {
-  const title = cleanTitle(args.join(' '));
+  const words = [...args];
+  let due = null;
+  const dueIdx = words.indexOf('--due');
+  if (dueIdx !== -1) {
+    due = words[dueIdx + 1];
+    if (due === undefined) throw new UserError('Thiếu ngày sau --due (dạng YYYY-MM-DD).');
+    if (!isRealDate(due)) throw new UserError(`Ngày hạn không hợp lệ: "${due}".`);
+    words.splice(dueIdx, 2);
+  }
+  const title = cleanTitle(words.join(' '));
   const data = loadData();
-  const task = { id: data.nextId, title, done: false };
+  const task = { id: data.nextId, title, done: false, due };
   data.tasks.push(task);
   data.nextId += 1;
   saveData(data);
@@ -48,7 +65,7 @@ function listTasks() {
   if (data.tasks.length === 0) return 'Chưa có việc nào.';
   return [...data.tasks]
     .sort((a, b) => a.id - b.id)
-    .map(t => `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`)
+    .map(t => `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}${t.due ? ` (hạn ${t.due})` : ''}`)
     .join('\n');
 }
 
@@ -81,7 +98,7 @@ const commands = {
 function main(argv) {
   const [command, ...args] = argv;
   const run = commands[command];
-  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"');
+  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>"');
   console.log(run(args));
 }
 
