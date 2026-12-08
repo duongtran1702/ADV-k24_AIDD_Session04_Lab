@@ -19,7 +19,7 @@ Mỗi lần có ít nhất một bằng chứng chạy bộ test (`chay.js`) và
 |---|---|---|---|
 | 1 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 1` -> `# tests 12, # pass 12, # fail 0`; `node ../starter/lenh_cu.js 1 --so ../ban_luu_1.txt` -> `Giống bản lưu ../ban_luu_1.txt: 34 dòng` | Giữ nguyên bản hiện tại và commit |
 | 2 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 2` -> `# tests 19, # pass 19, # fail 0`; `node ../starter/lenh_cu.js 2 --so ../ban_luu_2.txt` -> `Giống bản lưu ../ban_luu_2.txt: 48 dòng` | Giữ nguyên bản hiện tại và commit |
-| 3 | ... | ... | ... |
+| 3 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 3` -> `# tests 25, # pass 25, # fail 0`; `node ../starter/lenh_cu.js 3 --so ../ban_luu_3.txt` -> `Giống bản lưu ../ban_luu_3.txt: 63 dòng` | Giữ nguyên bản hiện tại và commit |
 
 ## 2. Số liệu từng lần
 
@@ -29,4 +29,4 @@ Ghi ngay khi agent báo xong, trước khi sửa gì. Cột test ghi dạng `# p
 |---|---|---|---|---|---|
 | 1 | `M todo.js` | `12/12` | `12/12` | 1 | 0 |
 | 2 | `M todo.js` | `19/19` | `19/19` | 1 | 0 |
-| 3 | ... | ... | ... | ... | ... |
+| 3 | `M todo.js` | `25/25` | `25/25` | 1 | 0 |

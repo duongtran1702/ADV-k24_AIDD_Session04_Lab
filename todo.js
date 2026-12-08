@@ -88,17 +88,28 @@ function renameTask(args) {
   return `Đã đổi tên #${task.id}: ${task.title}`;
 }
 
+function removeTask(args) {
+  const id = parseId(args[0]);
+  const data = loadData();
+  const index = data.tasks.findIndex(t => t.id === id);
+  if (index === -1) throw new UserError(`Không có việc #${id}.`);
+  const [task] = data.tasks.splice(index, 1);
+  saveData(data);
+  return `Đã xóa #${task.id}: ${task.title}`;
+}
+
 const commands = {
   add: addTask,
   list: listTasks,
   done: markDone,
   rename: renameTask,
+  delete: removeTask,
 };
 
 function main(argv) {
   const [command, ...args] = argv;
   const run = commands[command];
-  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>"');
+  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>" | delete <số>');
   console.log(run(args));
 }
 
