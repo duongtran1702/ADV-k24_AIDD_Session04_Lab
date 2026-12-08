@@ -22,15 +22,17 @@ Tiêu chí hoàn thành:
 
 ## Lần 2: hạn của việc
 
-- Câu buổi 2 đã gửi: ...
-- Chỗ hỏng buổi 2 của lần này: ...
+- Câu buổi 2 đã gửi: `Cho đặt hạn khi thêm việc: add "<tên>" --due 2026-12-10. Lệnh list in hạn ở cuối dòng, dạng (hạn 2026-12-10).`
+- Chỗ hỏng buổi 2 của lần này: Không thấy chỗ hỏng (`19/19` test qua ngay lượt đầu).
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Mở rộng lệnh `add "<tên>" --due YYYY-MM-DD` và `list` trong `todo.js` để người dùng gắn hạn hoàn thành theo ngày và nhìn thấy hạn ngay khi xem danh sách.
+Bối cảnh: App Todo dòng lệnh theo `HOP_DONG.md` (lưu `todos.json` cạnh `todo.js`). Các lệnh `add`, `list`, `done`, `rename` đã chạy ổn định; bộ test kiểm ở `../starter/kiem_thu/chay.js` và lệnh cũ ở `../starter/lenh_cu.js`.
+Ràng buộc: Chỉ sửa `todo.js`; không sửa `HOP_DONG.md`, `YEU_CAU.md`, `NHAT_KY.md`, không cài thêm gói npm. Lưu và so sánh ngày hạn thuần chuỗi `YYYY-MM-DD` không phụ thuộc múi giờ hệ thống; từ chối ngày không có thật (`2026-02-30`, `2026-13-01`), sai dạng (`10/12/2026`), hoặc `--due` thiếu ngày với mã thoát 1. Việc không có hạn thì `list` không in phần `(hạn ...)`; `done` và `rename` phải giữ nguyên hạn.
 Tiêu chí hoàn thành:
-- ...
+- `node ../starter/kiem_thu/chay.js 2` in `# pass 19` và `# fail 0`.
+- `node ../starter/lenh_cu.js 2 --so ../ban_luu_2.txt` in `Giống bản lưu` (không khác dòng nào).
+- `git status --short` chỉ có `M todo.js`.
 ```
 
 ## Lần 3: xóa việc
