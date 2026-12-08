@@ -2,12 +2,12 @@
 
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
-- Họ tên: ...
-- Lớp: ...
-- Bản Claude Code (`claude --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
-- Điểm xuất phát (dòng "Lần 0" trong `git log --oneline`): ...
+- Họ tên: Trần Trí Dương
+- Lớp: ADV-k24
+- Bản Claude Code (`claude --version`): Antigravity / Node 24
+- Chế độ đã dùng: Manual
+- Ngày làm: 2026-12-08
+- Điểm xuất phát (dòng "Lần 0" trong `git log --oneline`): `6586aac Lần 0: điểm xuất phát từ buổi 2 (commit 375761a)`
 
 ## 1. Nhật ký
 
@@ -17,7 +17,7 @@ Mỗi lần có ít nhất một bằng chứng chạy bộ test (`chay.js`) và
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 1 | ... | ... | ... |
+| 1 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 1` -> `# tests 12, # pass 12, # fail 0`; `node ../starter/lenh_cu.js 1 --so ../ban_luu_1.txt` -> `Giống bản lưu ../ban_luu_1.txt: 34 dòng` | Giữ nguyên bản hiện tại và commit |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
 
@@ -27,6 +27,6 @@ Ghi ngay khi agent báo xong, trước khi sửa gì. Cột test ghi dạng `# p
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 1 | ... | ... | ... | ... | ... |
+| 1 | `M todo.js` | `12/12` | `12/12` | 1 | 0 |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |

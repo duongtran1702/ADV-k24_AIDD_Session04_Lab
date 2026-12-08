@@ -61,16 +61,27 @@ function markDone(args) {
   return `Đã xong #${task.id}: ${task.title}`;
 }
 
+function renameTask(args) {
+  const id = parseId(args[0]);
+  const title = cleanTitle(args.slice(1).join(' '));
+  const data = loadData();
+  const task = findTask(data, id);
+  task.title = title;
+  saveData(data);
+  return `Đã đổi tên #${task.id}: ${task.title}`;
+}
+
 const commands = {
   add: addTask,
   list: listTasks,
   done: markDone,
+  rename: renameTask,
 };
 
 function main(argv) {
   const [command, ...args] = argv;
   const run = commands[command];
-  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"');
   console.log(run(args));
 }
 
