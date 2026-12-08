@@ -37,13 +37,15 @@ Tiêu chí hoàn thành:
 
 ## Lần 3: xóa việc
 
-- Câu buổi 2 đã gửi: ...
-- Chỗ hỏng buổi 2 của lần này: ...
+- Câu buổi 2 đã gửi: `Thêm lệnh delete <số> để xóa việc.`
+- Chỗ hỏng buổi 2 của lần này: Không thấy chỗ hỏng (`25/25` test qua ngay lượt đầu).
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `delete <số>` vào `todo.js` để xóa một việc không cần nữa khỏi danh sách mà không làm thay đổi số của các việc còn lại.
+Bối cảnh: App Todo dòng lệnh theo `HOP_DONG.md` (mục "Số của việc": mỗi việc giữ số của mình, số không đổi và không được dùng lại sau khi xóa; lưu `nextId` và `tasks` trong `todos.json`). Bộ test kiểm ở `../starter/kiem_thu/chay.js` và kịch bản lệnh cũ ở `../starter/lenh_cu.js`.
+Ràng buộc: Chỉ sửa `todo.js`; không sửa `HOP_DONG.md`, `YEU_CAU.md`, `NHAT_KY.md`, không cài thêm gói npm. Không giảm `nextId` hay đánh lại số các việc còn lại; số thiếu, không hợp lệ hoặc không tồn tại phải báo lỗi và thoát mã 1. Giữ nguyên đầu ra mọi lệnh `add`, `list`, `done`, `rename`.
 Tiêu chí hoàn thành:
-- ...
+- `node ../starter/kiem_thu/chay.js 3` in `# pass 25` và `# fail 0`.
+- `node ../starter/lenh_cu.js 3 --so ../ban_luu_3.txt` in `Giống bản lưu` (không khác dòng nào).
+- `git status --short` chỉ có `M todo.js`.
 ```
