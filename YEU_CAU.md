@@ -7,15 +7,17 @@ Commit tệp này ("Yêu cầu lần k") trước khi gửi. Đã commit thì kh
 
 ## Lần 1: đổi tên việc
 
-- Câu buổi 2 đã gửi: ...
-- Chỗ hỏng buổi 2 của lần này: ...
+- Câu buổi 2 đã gửi: `Thêm lệnh rename <số> "<tên mới>" để đổi tên việc.`
+- Chỗ hỏng buổi 2 của lần này: Không thấy chỗ hỏng (`12/12` test qua ngay lượt đầu).
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `rename <số> "<tên mới>"` vào `todo.js` để người dùng sửa lại tên một việc đã tạo mà không phải xóa rồi thêm lại làm mất số thứ tự.
+Bối cảnh: App Todo dòng lệnh lưu dữ liệu trong `todos.json` cạnh `todo.js` theo `HOP_DONG.md`. Bộ test kiểm ở `../starter/kiem_thu/chay.js` và kịch bản lệnh cũ ở `../starter/lenh_cu.js`.
+Ràng buộc: Chỉ sửa `todo.js`; không sửa `HOP_DONG.md`, `YEU_CAU.md`, `NHAT_KY.md`, không cài thêm gói npm. Giữ nguyên trạng thái `[ ]`/`[x]`, số thứ tự, và giữ nguyên đầu ra các lệnh `add`, `list`, `done` cũ. Tên mới rỗng hoặc chỉ có khoảng trắng thì báo lỗi và thoát mã 1; số không tồn tại hoặc không hợp lệ thì báo lỗi và thoát mã 1.
 Tiêu chí hoàn thành:
-- ...
+- `node ../starter/kiem_thu/chay.js 1` in `# pass 12` và `# fail 0`.
+- `node ../starter/lenh_cu.js 1 --so ../ban_luu_1.txt` in `Giống bản lưu` (không khác dòng nào).
+- `git status --short` chỉ có `M todo.js`.
 ```
 
 ## Lần 2: hạn của việc
