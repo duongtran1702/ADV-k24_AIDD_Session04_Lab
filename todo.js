@@ -1,0 +1,83 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const DATA_FILE = path.join(__dirname, 'todos.json');
+
+class UserError extends Error {}
+
+function loadData() {
+  if (!fs.existsSync(DATA_FILE)) return { nextId: 1, tasks: [] };
+  return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+}
+
+function saveData(data) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+function cleanTitle(raw) {
+  const title = (raw || '').trim();
+  if (!title) throw new UserError('Tên việc không được rỗng.');
+  return title;
+}
+
+function parseId(raw) {
+  if (!/^[1-9]\d*$/.test(raw || '')) {
+    throw new UserError(`Số việc không hợp lệ: "${raw || ''}".`);
+  }
+  return Number(raw);
+}
+
+function findTask(data, id) {
+  const task = data.tasks.find(t => t.id === id);
+  if (!task) throw new UserError(`Không có việc #${id}.`);
+  return task;
+}
+
+function addTask(args) {
+  const title = cleanTitle(args.join(' '));
+  const data = loadData();
+  const task = { id: data.nextId, title, done: false };
+  data.tasks.push(task);
+  data.nextId += 1;
+  saveData(data);
+  return `Đã thêm #${task.id}: ${task.title}`;
+}
+
+function listTasks() {
+  const data = loadData();
+  if (data.tasks.length === 0) return 'Chưa có việc nào.';
+  return [...data.tasks]
+    .sort((a, b) => a.id - b.id)
+    .map(t => `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`)
+    .join('\n');
+}
+
+function markDone(args) {
+  const id = parseId(args[0]);
+  const data = loadData();
+  const task = findTask(data, id);
+  task.done = true;
+  saveData(data);
+  return `Đã xong #${task.id}: ${task.title}`;
+}
+
+const commands = {
+  add: addTask,
+  list: listTasks,
+  done: markDone,
+};
+
+function main(argv) {
+  const [command, ...args] = argv;
+  const run = commands[command];
+  if (!run) throw new UserError('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  console.log(run(args));
+}
+
+try {
+  main(process.argv.slice(2));
+} catch (err) {
+  if (!(err instanceof UserError)) throw err;
+  console.error(err.message);
+  process.exitCode = 1;
+}
